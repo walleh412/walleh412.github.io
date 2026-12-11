@@ -535,14 +535,16 @@
       border-right: 1.5px solid var(--accent);
       display: inline-block;
       vertical-align: middle;
-      animation: tw-type 3.5s steps(3, end) infinite,
+      max-width: 0;
+      animation: tw-type 3.5s ease-in-out infinite,
                  tw-blink .6s step-end infinite;
     }
     @keyframes tw-type {
-      0%   { width: 0ch; }
-      40%  { width: 3ch; }
-      70%  { width: 3ch; }
-      100% { width: 0ch; }
+      0%        { max-width: 0; opacity: 1; }
+      40%       { max-width: 40px; opacity: 1; }
+      70%       { max-width: 40px; opacity: 1; }
+      95%       { max-width: 0; opacity: 1; }
+      100%      { max-width: 0; opacity: 1; }
     }
     @keyframes tw-blink {
       0%,100% { border-color: var(--accent); }
@@ -610,8 +612,8 @@
 
     <h1 class="hero-name">
       Walter<br>
-      Espinoza<span class="hero-cursor">_</span><br>
-      Huaman
+      Espinoza<br>
+      Huaman<span class="hero-cursor">_</span>
     </h1>
 
     <div class="hero-row">
