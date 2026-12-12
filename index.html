@@ -462,7 +462,7 @@
         bottom: 0 !important;
       }
       #photo-desk { display: none !important; }
-      #photo-mob  { display: block !important; }
+      #photo-mob  { display: block !important; object-position: 65% top !important; }
 
       .hero-bg-text { display: none; }
       .hero-name { font-size: clamp(40px, 12vw, 64px); }
@@ -529,18 +529,12 @@
       font-family: 'DM Mono', monospace;
       font-size: 13px;
       color: var(--accent);
-      overflow: hidden;
-      white-space: nowrap;
-      border-right: 1.5px solid var(--accent);
-      display: inline-block;
       vertical-align: middle;
-      width: 0px;
-      animation: tw-type 3s steps(3,end) infinite,
-                 tw-blink .6s step-end infinite;
+      display: inline-block;
     }
-    @keyframes tw-type {
-      0%,100% { width: 0px; }
-      40%,70% { width: 32px; }
+    @keyframes tw-blink {
+      0%,100% { border-color: var(--accent); }
+      50%     { border-color: transparent; }
     }
     @keyframes tw-blink {
       0%,100% { border-color: var(--accent); }
@@ -569,7 +563,7 @@
 
   <!-- NAV -->
   <nav>
-    <div class="nav-logo">WEH <span class="nav-tw">&lt;/&gt;</span></div>
+    <div class="nav-logo">WEH <span class="nav-tw"></span></div>
     <div class="nav-links">
       <a href="#experiencia">Experiencia</a>
       <a href="#skills">Skills</a>
@@ -891,6 +885,38 @@
   </section>
 
   <script>
+    // Typewriter </> en nav
+    (function() {
+      var el = document.querySelector('.nav-tw');
+      if (!el) return;
+      var text = '</>';
+      var i = 0;
+      var deleting = false;
+      var pause = 0;
+      el.style.borderRight = '1.5px solid #e85d26';
+      // cursor blink
+      setInterval(function() {
+        el.style.borderColor = el.style.borderColor === 'transparent' ? '#e85d26' : 'transparent';
+      }, 500);
+      // typewriter
+      setInterval(function() {
+        if (pause > 0) { pause--; return; }
+        if (!deleting) {
+          if (i < text.length) {
+            el.textContent = text.slice(0, ++i);
+          } else {
+            pause = 8; deleting = true;
+          }
+        } else {
+          if (i > 0) {
+            el.textContent = text.slice(0, --i);
+          } else {
+            pause = 4; deleting = false;
+          }
+        }
+      }, 120);
+    })();
+
     // Scroll reveal
     const reveals = document.querySelectorAll('.reveal');
     const observer = new IntersectionObserver((entries) => {
