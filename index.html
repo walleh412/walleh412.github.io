@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Walter Espinoza — Cloud &amp; DevOps Engineer</title>
+  <link rel="icon" href="favicon.ico" type="image/x-icon" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,300&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <style>
@@ -533,16 +534,13 @@
       border-right: 1.5px solid var(--accent);
       display: inline-block;
       vertical-align: middle;
-      width: 0;
+      width: 0px;
       animation: tw-type 3s steps(3,end) infinite,
                  tw-blink .6s step-end infinite;
     }
     @keyframes tw-type {
-      0%  { width: 0px; }
-      40% { width: 30px; }
-      70% { width: 30px; }
-      99% { width: 0px; }
-      100%{ width: 0px; }
+      0%,100% { width: 0px; }
+      40%,70% { width: 32px; }
     }
     @keyframes tw-blink {
       0%,100% { border-color: var(--accent); }
