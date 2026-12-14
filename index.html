@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Walter Espinoza | Portfolio</title>
+  <title>Walter Espinoza | Portafolio</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,300&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
@@ -888,7 +888,30 @@
   </section>
 
   <script>
-    // Typewriter </> en nav y CTA
+    // Typewriter en titulo de pestaña
+    (function() {
+      var base = 'Walter Espinoza | ';
+      var text = '</>';
+      var i = 0;
+      var deleting = false;
+      var pause = 0;
+      setInterval(function() {
+        if (pause > 0) { pause--; return; }
+        if (!deleting) {
+          if (i < text.length) {
+            document.title = base + text.slice(0, ++i);
+          } else {
+            pause = 10; deleting = true;
+          }
+        } else {
+          if (i > 0) {
+            document.title = base + text.slice(0, --i);
+          } else {
+            pause = 5; deleting = false;
+          }
+        }
+      }, 150);
+    })();
     (function() {
       var els = document.querySelectorAll('.nav-tw');
       els.forEach(function(el) {
