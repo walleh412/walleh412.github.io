@@ -325,6 +325,24 @@
     .ci-badge.gcp   { background: rgba(52,168,83,.1);  color: #34a853; }
     .ci-badge.ms    { background: rgba(0,0,0,.07);     color: var(--sub); }
 
+    /* ── CERT BADGES ────────────────────── */
+    .cert-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
+    .cert-tile {
+      display: flex; flex-direction: column; gap: 6px;
+      padding: 12px 14px; border-radius: 12px;
+      background: rgba(255,255,255,.4);
+      border: 1px solid rgba(0,0,0,.08);
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+    .cert-tile:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(0,0,0,.08); }
+    .cert-tile .prov { align-self: flex-start; font-size: 10px; font-weight: 700; letter-spacing: .08em; padding: 3px 9px; border-radius: 999px; color: #fff; }
+    .cert-tile.aws .prov   { background: var(--accent); }
+    .cert-tile.azure .prov { background: #0078d4; }
+    .cert-tile.gcp .prov   { background: #34a853; }
+    .cert-tile.ms .prov    { background: var(--dark); }
+    .cert-name   { font-size: 13.5px; font-weight: 600; line-height: 1.3; color: var(--dark); }
+    .cert-issuer { font-size: 12px; color: var(--muted); }
+
     /* ── LANG BAR ───────────────────────── */
     .lb { margin-bottom: 16px; }
     .lb:last-child { margin-bottom: 0; }
@@ -495,39 +513,6 @@
       .stats-grid { grid-template-columns: 1fr 1fr !important; }
     }
 
-      .hero-bg-text { display: none; }
-
-      .hero-name { font-size: clamp(44px, 14vw, 70px); }
-
-      .hero-row {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 20px;
-      }
-
-      .hero-contacts {
-        align-items: flex-start;
-        flex-direction: column;
-        gap: 8px;
-        width: 100%;
-      }
-
-      .hero-contacts a,
-      .hero-contacts span {
-        font-size: 13px;
-      }
-
-      .hero-title { font-size: 14px; max-width: 100%; }
-
-      .bento { grid-template-columns: 1fr; gap: 8px; }
-      .c-12,.c-8,.c-7,.c-6,.c-5,.c-4,.c-3 { grid-column: span 1; }
-
-      .stat-n { font-size: 48px; }
-
-      /* Stats 2x2 on mobile */
-      .stats-grid { grid-template-columns: 1fr 1fr !important; }
-    }
-
 
     /* Nav typewriter */
     .nav-tw {
@@ -688,10 +673,6 @@
 
       <!-- STATS column -->
       <div class="c-5 stats-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
-        <div class="card reveal">
-          <div class="stat-n">10<span style="color:var(--accent)">+</span></div>
-          <div class="stat-l">años de<br>experiencia</div>
-        </div>
         <div class="card mid reveal">
           <div class="stat-n">7</div>
           <div class="stat-l">Certificaciones<br>activas</div>
@@ -701,10 +682,11 @@
           <div style="font-size:17px;font-weight:700;letter-spacing:-.02em;line-height:1.35">Windows<br>&amp; Linux</div>
           <div class="stat-l" style="margin-top:6px">On-premise<br>&amp; Cloud</div>
         </div>
-        <div class="card mid reveal">
+        <div class="card mid reveal" style="grid-column:span 2">
           <div class="clabel">Observabilidad</div>
-          <div style="font-size:17px;font-weight:700;letter-spacing:-.02em;line-height:1.35">Monitor<br>&amp; Logs</div>
-          <div style="font-size:12.5px;color:var(--sub);margin-top:8px;line-height:1.7">New Relic · Datadog<br>Grafana · CloudWatch<br>PRTG · Dynatrace</div>
+          <div style="font-size:17px;font-weight:700;letter-spacing:-.02em;line-height:1.35">Monitoreo &amp; FinOps</div>
+          <div style="font-size:12.5px;color:var(--sub);margin-top:8px;line-height:1.7">New Relic · Datadog · Grafana · CloudWatch · PRTG · Dynatrace</div>
+          <div style="margin-top:14px;padding-top:14px;border-top:1px solid rgba(0,0,0,.1);font-size:13.5px;color:var(--text);line-height:1.65"><span style="font-weight:600;color:var(--accent)">Logro FinOps:</span> con la observabilidad de CloudWatch y New Relic se depuraron métricas y recursos sin uso, reduciendo el consumo cloud y generando un ahorro significativo para el cliente.</div>
         </div>
       </div>
 
@@ -825,13 +807,15 @@
 
       <div class="card c-5 reveal">
         <div class="clabel">Certificaciones</div>
-        <div class="ci"><div><div class="ci-name">Cloud Practitioner</div><div class="ci-issuer">Amazon Web Services</div></div><span class="ci-badge aws">AWS</span></div>
-        <div class="ci"><div><div class="ci-name">Solutions Architect Associate</div><div class="ci-issuer">Amazon Web Services</div></div><span class="ci-badge aws">AWS</span></div>
-        <div class="ci"><div><div class="ci-name">DevOps Engineer Professional</div><div class="ci-issuer">Amazon Web Services</div></div><span class="ci-badge aws">AWS</span></div>
-        <div class="ci"><div><div class="ci-name">AZ-104 Administrator</div><div class="ci-issuer">Microsoft</div></div><span class="ci-badge azure">Azure</span></div>
-        <div class="ci"><div><div class="ci-name">Associate Cloud Engineer</div><div class="ci-issuer">Google Cloud</div></div><span class="ci-badge gcp">GCP</span></div>
-        <div class="ci"><div><div class="ci-name">MCSA Windows Server 2016</div><div class="ci-issuer">Microsoft</div></div><span class="ci-badge ms">MS</span></div>
-        <div class="ci"><div><div class="ci-name">ITIL Foundation V4</div><div class="ci-issuer">Axelos</div></div><span class="ci-badge ms">ITIL</span></div>
+        <div class="cert-grid">
+          <div class="cert-tile aws"><span class="prov">AWS</span><div class="cert-name">Cloud Practitioner</div><div class="cert-issuer">Amazon Web Services</div></div>
+          <div class="cert-tile aws"><span class="prov">AWS</span><div class="cert-name">Solutions Architect Associate</div><div class="cert-issuer">Amazon Web Services</div></div>
+          <div class="cert-tile aws"><span class="prov">AWS</span><div class="cert-name">DevOps Engineer Professional</div><div class="cert-issuer">Amazon Web Services</div></div>
+          <div class="cert-tile azure"><span class="prov">AZURE</span><div class="cert-name">AZ-104 Administrator</div><div class="cert-issuer">Microsoft</div></div>
+          <div class="cert-tile gcp"><span class="prov">GCP</span><div class="cert-name">Associate Cloud Engineer</div><div class="cert-issuer">Google Cloud</div></div>
+          <div class="cert-tile ms"><span class="prov">MICROSOFT</span><div class="cert-name">MCSA Windows Server 2016</div><div class="cert-issuer">Microsoft</div></div>
+          <div class="cert-tile ms"><span class="prov">ITIL</span><div class="cert-name">ITIL Foundation V4</div><div class="cert-issuer">Axelos</div></div>
+        </div>
       </div>
 
       <div class="card c-4 reveal">
